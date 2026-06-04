@@ -1,0 +1,297 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+scroll-behavior:smooth;
+} /* sab reset + basic setup */
+
+body{
+background:linear-gradient(
+135deg,
+#e77fc8,
+#9d8df1,
+#7ee8fa
+);
+min-height:100vh;
+padding:40px;
+overflow-x:hidden;
+} /* page ka full background + spacing */
+
+.bg-circle{
+position:fixed;
+border-radius:50%;
+z-index:-1;
+} /* background floating circles */
+
+.circle1{
+width:250px;
+height:250px;
+background:rgba(255,255,255,.3);
+top:-80px;
+left:-80px;
+} /* left top circle */
+
+.circle2{
+width:350px;
+height:350px;
+background:rgba(255,255,255,.3);
+bottom:-100px;
+right:-100px;
+} /* right bottom circle */
+
+.container{
+max-width:1200px;
+margin:auto;
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(20px);
+border-radius:25px;
+padding:30px;
+border:1px solid rgba(255,255,255,.3);
+} /* main box glass effect */
+
+.content span:hover{
+text-shadow:0 0 10px #fffdfc,0 0 25px #17b1cc,0 0 40px #1c8cf4;
+} /* hover glow text */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+} /* navbar layout */
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+} /* menu row */
+
+nav a{
+text-decoration:none;
+color:#222;
+font-weight:600;
+} /* nav links style */
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:70px 0;
+} /* hero section layout */
+
+.content{
+max-width:500px;
+} /* text side width */
+
+.content h1{
+font-size:55px;
+margin:10px 0;
+color:#ffffff;
+text-shadow:
+0 0 6px rgba(255,255,255,0.9),
+0 0 12px rgba(255,255,255,0.7),
+0 0 20px rgba(174,175,180,0.6);
+transition:0.3s ease;
+} /* heading glow */
+
+.content span{
+color:#ffffff;
+text-shadow:
+0 0 6px rgba(255,255,255,0.9),
+0 0 12px rgba(255,255,255,0.7),
+0 0 20px rgba(59,94,215,0.6);
+transition:0.3s ease;
+} /* highlighted text glow */
+
+.content p{
+margin:20px 0;
+line-height:1.7;
+} /* paragraph spacing */
+
+.btns{
+display:flex;
+gap:15px;
+margin-top:30px;
+} /* buttons row */
+
+.btn{
+background:#256dad;
+color:white;
+padding:12px 30px;
+border-radius:8px;
+text-decoration:none;
+} /* main button */
+
+.outline{
+background:transparent;
+border:2px solid #256dad;
+color:#256dad;
+} /* outline button */
+
+.img-box{
+width:350px;
+height:350px;
+border-radius:50%;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+} /* image circle container */
+
+.img-box img{
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+position:relative;
+z-index:2;
+} /* profile image fit */
+
+.img-box::before{
+content:"";
+position:absolute;
+inset:-10px;
+border-radius:50%;
+background:conic-gradient(
+from 0deg,
+transparent 0deg,
+#00f5ff,
+#3b5ed7,
+#00d4ff,
+transparent 360deg
+);
+filter:blur(8px);
+z-index:1;
+animation:spin 3s linear infinite;
+} /* glowing rotating ring */
+
+.img-box::after{
+content:"";
+position:absolute;
+inset:5px;
+border-radius:50%;
+background:rgba(255,255,255,0.05);
+z-index:1;
+} /* inner soft glow */
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+} /* rotation animation */
+
+section{
+padding:70px 0;
+} /* sections spacing */
+
+section h2{
+text-align:center;
+margin-bottom:30px;
+font-size:35px;
+} /* section title */
+
+#about p{
+max-width:1000px;
+margin:auto;
+text-align:center;
+line-height:1.8;
+} /* about text center */
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+} /* skills layout grid */
+
+.card{
+background:rgba(255,255,255,.25);
+backdrop-filter:blur(10px);
+padding:25px;
+text-align:center;
+border-radius:15px;
+font-weight:bold;
+transition:.3s;
+} /* skill box style */
+
+.card:hover{
+transform:translateY(-8px);
+} /* hover lift effect */
+
+form{
+max-width:600px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+} /* contact form layout */
+
+input,
+textarea{
+padding:15px;
+border:none;
+border-radius:10px;
+} /* form fields */
+
+button{
+padding:15px;
+border:none;
+background:#3b5ed7;
+color:white;
+border-radius:10px;
+cursor:pointer;
+} /* submit button */
+
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+gap:20px;
+} /* mobile navbar */
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+} /* menu wrap mobile */
+
+.hero{
+flex-direction:column-reverse;
+text-align:center;
+gap:40px;
+} /* hero stack mobile */
+
+.image img{
+width:250px;
+} /* image small mobile */
+
+.content h1{
+font-size:38px;
+} /* heading small mobile */
+
+.btns{
+justify-content:center;
+} /* buttons center mobile */
+
+body{
+padding:15px;
+} /* mobile padding */
+}
+
+/* NAV LINK HOVER UNDERLINE EFFECT */
+nav ul li a{
+position:relative;
+padding-bottom:5px;
+} /* underline setup */
+
+nav ul li a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:0;
+width:0%;
+height:2px;
+background:#3b5ed7;
+transition:0.3s ease;
+} /* underline line */
+
+nav ul li a:hover::after{
+width:100%;
+} /* hover underline full */
